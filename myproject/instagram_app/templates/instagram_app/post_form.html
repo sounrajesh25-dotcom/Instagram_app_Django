@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post</title>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 60px auto;
+            background: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            border: 1px solid #dbdbdb;
+            border-radius: 6px;
+            padding: 10px;
+            resize: none;
+            font-size: 14px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #a8a8a8;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #0095f6;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1877f2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Create Post</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <textarea name="caption" placeholder="Write a caption..."></textarea>
+            <input type="file" name="image">
+            <button type="submit">Post</button>
+        </form>
+    </div>
+</body>
+</html>

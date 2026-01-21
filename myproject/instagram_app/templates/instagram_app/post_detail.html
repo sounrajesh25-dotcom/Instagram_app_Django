@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post</title>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 30px auto;
+            background: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+        }
+
+        .header {
+            padding: 12px;
+            font-weight: 600;
+            border-bottom: 1px solid #dbdbdb;
+        }
+
+        .post-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .content {
+            padding: 12px;
+        }
+
+        .caption {
+            margin-bottom: 10px;
+        }
+
+        .comments {
+            border-top: 1px solid #efefef;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+
+        .comment {
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .comment b {
+            margin-right: 5px;
+        }
+
+        .no-comments {
+            color: gray;
+            font-size: 14px;
+        }
+
+        .add-comment {
+            display: block;
+            padding: 12px;
+            border-top: 1px solid #dbdbdb;
+            text-align: center;
+            text-decoration: none;
+            color: #0095f6;
+            font-weight: 600;
+        }
+
+        .add-comment:hover {
+            background-color: #fafafa;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            {{ post.user.username }}
+        </div>
+
+        {% if post.image %}
+        <div class="post-image">
+            <img src="{{ post.image.url }}">
+        </div>
+        {% endif %}
+
+        <div class="content">
+            <div class="caption">
+                <b>{{ post.user.username }}</b> {{ post.caption }}
+            </div>
+
+            <div class="comments">
+                <h4>Comments</h4>
+
+                {% for c in post.comments.all %}
+                <div class="comment">
+                    <b>{{ c.user.username }}</b> {{ c.text }}
+                </div>
+                {% empty %}
+                <p class="no-comments">No comments yet</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <a class="add-comment" href="{% url 'add_comment' post.id %}">
+            + Add Comment
+        </a>
+    </div>
+</body>
+</html>
